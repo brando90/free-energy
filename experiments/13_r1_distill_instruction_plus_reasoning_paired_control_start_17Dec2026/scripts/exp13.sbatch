@@ -16,7 +16,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv
 python3 -c "import vllm;print(vllm.__version__)"
 M=/scratch/users/brando9/at4266/hf/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/09db661939bdd5a289fea1b3c7cbd4c555562bca
 R=/scratch/users/brando9/at4266/free-energy
-cd $R && git fetch -q origin main && git reset -q --hard origin/main && git log -1 --format=%h
+cd $R && git fetch -q origin main && git reset -q --hard FETCH_HEAD && git log -1 --format=%h
 E=$R/experiments/13_r1_distill_instruction_plus_reasoning_paired_control_start_17Dec2026
 mkdir -p $E/results
 python3 $E/scripts/run_gen.py --model $M --out $E/results/raw_${MODE:-full}.jsonl ${LIMIT:+--limit $LIMIT}
